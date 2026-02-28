@@ -1,0 +1,863 @@
+[
+  {
+    "id": "nav-001",
+    "category": "navigation",
+    "description": "App loads at root URL with sidebar visible showing portfolio companies list",
+    "steps": [
+      "Open browser and navigate to http://localhost:5173",
+      "Verify the sidebar is visible on the left side of the page",
+      "Verify the sidebar contains at least one company entry",
+      "Verify the main content area is visible to the right of the sidebar"
+    ],
+    "passes": false
+  },
+  {
+    "id": "nav-002",
+    "category": "navigation",
+    "description": "Sidebar displays each company's name and last board pack date",
+    "steps": [
+      "Navigate to http://localhost:5173",
+      "Inspect each company item in the sidebar",
+      "Verify each item shows the company name",
+      "Verify each item shows the date or period of the most recent board pack",
+      "Verify the date is human-readable (e.g. 'Q3 2024' or 'Dec 2024')"
+    ],
+    "passes": false
+  },
+  {
+    "id": "nav-003",
+    "category": "navigation",
+    "description": "Clicking a company in the sidebar navigates to that company's view",
+    "steps": [
+      "Navigate to http://localhost:5173",
+      "Click on any company name in the sidebar",
+      "Verify the URL changes to /companies/:id or equivalent",
+      "Verify the main content area now shows that company's name and board pack list"
+    ],
+    "passes": false
+  },
+  {
+    "id": "nav-004",
+    "category": "navigation",
+    "description": "Clicking a board pack card navigates to the board pack detail view",
+    "steps": [
+      "Navigate to a company view that has at least one board pack",
+      "Click on a board pack card",
+      "Verify the URL changes to /packs/:id or equivalent",
+      "Verify the board pack detail view renders with left and right panels"
+    ],
+    "passes": false
+  },
+  {
+    "id": "nav-005",
+    "category": "navigation",
+    "description": "Browser back button returns to the previous view",
+    "steps": [
+      "Navigate to a company view",
+      "Click into a board pack",
+      "Press the browser back button",
+      "Verify you are returned to the company view",
+      "Verify the company's board pack list is still visible"
+    ],
+    "passes": false
+  },
+  {
+    "id": "nav-006",
+    "category": "navigation",
+    "description": "Active sidebar item is visually highlighted when selected",
+    "steps": [
+      "Click a company in the sidebar",
+      "Verify that company's sidebar item has a distinct visual style (background color, border, bold text, etc.) compared to non-active items",
+      "Click a different company",
+      "Verify the highlight moves to the newly selected company"
+    ],
+    "passes": false
+  },
+  {
+    "id": "nav-007",
+    "category": "navigation",
+    "description": "Clicking Portfolio Intelligence logo or app name navigates to dashboard/home",
+    "steps": [
+      "Navigate to a board pack view",
+      "Click the app name or logo in the top of the sidebar",
+      "Verify navigation goes to the root URL or a dashboard view",
+      "Verify no errors appear"
+    ],
+    "passes": false
+  },
+  {
+    "id": "company-001",
+    "category": "company_management",
+    "description": "New Company button is visible in the sidebar",
+    "steps": [
+      "Navigate to http://localhost:5173",
+      "Locate a button labeled 'New Company' or '+ Company' or similar in the sidebar",
+      "Verify the button is visible and not hidden behind scroll"
+    ],
+    "passes": false
+  },
+  {
+    "id": "company-002",
+    "category": "company_management",
+    "description": "Clicking New Company opens a creation modal or form",
+    "steps": [
+      "Click the 'New Company' button in the sidebar",
+      "Verify a modal dialog or inline form appears",
+      "Verify the modal is visually distinct from the background (overlay or panel)"
+    ],
+    "passes": false
+  },
+  {
+    "id": "company-003",
+    "category": "company_management",
+    "description": "Company creation form has a name field and sector selector",
+    "steps": [
+      "Open the New Company modal",
+      "Verify there is a text input field labeled 'Company Name' or similar",
+      "Verify there is a dropdown or radio group for sector (e.g. SaaS, Consumer, Industrial, Healthcare)",
+      "Verify there is a Submit or Create button"
+    ],
+    "passes": false
+  },
+  {
+    "id": "company-004",
+    "category": "company_management",
+    "description": "Submitting a valid company name and sector creates the company and navigates to its view",
+    "steps": [
+      "Open the New Company modal",
+      "Type 'Acme Corp' in the name field",
+      "Select a sector from the dropdown",
+      "Click Submit",
+      "Verify the modal closes",
+      "Verify the app navigates to the new company's view",
+      "Verify the company view shows 'Acme Corp'"
+    ],
+    "passes": false
+  },
+  {
+    "id": "company-005",
+    "category": "company_management",
+    "description": "Newly created company appears in the sidebar immediately without page refresh",
+    "steps": [
+      "Create a new company via the modal",
+      "After modal closes, inspect the sidebar",
+      "Verify the new company name appears in the sidebar list without refreshing the page"
+    ],
+    "passes": false
+  },
+  {
+    "id": "company-006",
+    "category": "company_management",
+    "description": "Empty company view shows an empty state message prompting first upload",
+    "steps": [
+      "Create a brand new company with no board packs",
+      "Navigate to that company's view",
+      "Verify the board pack list area shows an empty state message (e.g. 'Upload your first board pack')",
+      "Verify no broken UI or blank space"
+    ],
+    "passes": false
+  },
+  {
+    "id": "company-007",
+    "category": "company_management",
+    "description": "Submitting the company creation form with an empty name shows a validation error",
+    "steps": [
+      "Open the New Company modal",
+      "Leave the name field blank",
+      "Click Submit",
+      "Verify an error message or validation indicator appears on the name field",
+      "Verify no company is created and the modal remains open"
+    ],
+    "passes": false
+  },
+  {
+    "id": "company-008",
+    "category": "company_management",
+    "description": "Closing the New Company modal without submitting does not create a company",
+    "steps": [
+      "Open the New Company modal",
+      "Type a name in the name field",
+      "Close the modal by clicking the X button or pressing Escape",
+      "Verify the modal closes",
+      "Verify the sidebar does not show the typed name as a new company"
+    ],
+    "passes": false
+  },
+  {
+    "id": "company-009",
+    "category": "company_management",
+    "description": "Company view displays the company's name, sector, and an Upload button",
+    "steps": [
+      "Navigate to any company's view",
+      "Verify the company name is displayed prominently",
+      "Verify the sector label is visible",
+      "Verify an 'Upload' or 'Add Board Pack' button is present"
+    ],
+    "passes": false
+  },
+  {
+    "id": "upload-001",
+    "category": "upload",
+    "description": "Clicking the Upload button on a company view opens a file upload interface",
+    "steps": [
+      "Navigate to a company view",
+      "Click the Upload button",
+      "Verify a file upload area appears — either a modal, a drag-and-drop zone, or a file picker dialog"
+    ],
+    "passes": false
+  },
+  {
+    "id": "upload-002",
+    "category": "upload",
+    "description": "A drag-and-drop zone is visible and accepts dropped PDF files",
+    "steps": [
+      "Open the upload interface",
+      "Drag a PDF file from the desktop over the drop zone",
+      "Verify the drop zone changes appearance (highlight, border color) while hovering",
+      "Drop the file",
+      "Verify the upload begins"
+    ],
+    "passes": false
+  },
+  {
+    "id": "upload-003",
+    "category": "upload",
+    "description": "A progress indicator is shown while the file is uploading",
+    "steps": [
+      "Drop a PDF file into the upload zone",
+      "Verify a loading spinner, progress bar, or status message appears immediately",
+      "Verify the indicator disappears after upload completes"
+    ],
+    "passes": false
+  },
+  {
+    "id": "upload-004",
+    "category": "upload",
+    "description": "Uploading a valid PDF adds a new board pack card to the company view",
+    "steps": [
+      "Navigate to a company view",
+      "Upload a valid PDF file",
+      "After upload completes, verify a new board pack card appears in the list",
+      "Verify the card shows the filename or period of the uploaded pack"
+    ],
+    "passes": false
+  },
+  {
+    "id": "upload-005",
+    "category": "upload",
+    "description": "Dropping a non-PDF file shows an error message",
+    "steps": [
+      "Open the upload interface",
+      "Drag and drop a .docx or .png or .txt file into the drop zone",
+      "Verify an error message appears (e.g. 'Only PDF files are accepted')",
+      "Verify no board pack is created"
+    ],
+    "passes": false
+  },
+  {
+    "id": "upload-006",
+    "category": "upload",
+    "description": "User can set the board pack period (e.g. 'Q3 2024') during upload",
+    "steps": [
+      "Open the upload interface",
+      "Verify there is an input field for the board pack period or title",
+      "Type 'Q4 2024' in that field",
+      "Upload a PDF",
+      "Verify the resulting board pack card displays 'Q4 2024'"
+    ],
+    "passes": false
+  },
+  {
+    "id": "upload-007",
+    "category": "upload",
+    "description": "After upload, the board pack view opens automatically or a clear 'Open' action is available",
+    "steps": [
+      "Upload a PDF to a company",
+      "Verify that either: (a) the app navigates automatically to the new board pack view, OR (b) the new board pack card has an 'Open' or 'Analyze' button",
+      "Click Open if applicable",
+      "Verify the board pack view loads"
+    ],
+    "passes": false
+  },
+  {
+    "id": "upload-008",
+    "category": "upload",
+    "description": "Uploading a file via the click-to-browse method (file picker) works correctly",
+    "steps": [
+      "Open the upload interface",
+      "Click inside the drop zone or a 'Browse' button to open the system file picker",
+      "Select a valid PDF file",
+      "Verify the upload begins and completes successfully"
+    ],
+    "passes": false
+  },
+  {
+    "id": "extraction-001",
+    "category": "extraction",
+    "description": "After navigating to a new board pack, extraction runs or a trigger button is visible",
+    "steps": [
+      "Upload a new PDF and navigate to its board pack view",
+      "Verify either: (a) extraction starts automatically with a loading indicator, OR (b) an 'Analyze' or 'Extract' button is visible",
+      "If button present, click it",
+      "Verify extraction begins"
+    ],
+    "passes": false
+  },
+  {
+    "id": "extraction-002",
+    "category": "extraction",
+    "description": "A loading state is shown while extraction is in progress",
+    "steps": [
+      "Trigger extraction on a board pack",
+      "Verify a spinner, skeleton loader, or status message (e.g. 'Analyzing board pack...') is visible in the left panel",
+      "Verify the UI does not show broken or empty cards during loading"
+    ],
+    "passes": false
+  },
+  {
+    "id": "extraction-003",
+    "category": "extraction",
+    "description": "Executive Summary card renders with a paragraph of text after extraction",
+    "steps": [
+      "Wait for extraction to complete on a board pack",
+      "Locate the Executive Summary card in the left panel",
+      "Verify the card contains 3-6 sentences of text summarizing the board pack",
+      "Verify the text is not empty, '[object Object]', or raw JSON"
+    ],
+    "passes": false
+  },
+  {
+    "id": "extraction-004",
+    "category": "extraction",
+    "description": "Red Flag Radar card renders with a list of risks, each showing title, detail, and severity",
+    "steps": [
+      "Wait for extraction to complete",
+      "Locate the Red Flag Radar card",
+      "Verify the card shows a list of risks (at least 1, up to 5)",
+      "Verify each risk item has a title (short label)",
+      "Verify each risk item has a detail description",
+      "Verify each risk item has a severity indicator (e.g. 'High', 'Medium', colored badge)"
+    ],
+    "passes": false
+  },
+  {
+    "id": "extraction-005",
+    "category": "extraction",
+    "description": "KPI Snapshot card renders as a table with Metric, Value, vs Plan, and Trend columns",
+    "steps": [
+      "Wait for extraction to complete",
+      "Locate the KPI Snapshot card",
+      "Verify a table is rendered with columns: Metric, Value, vs Plan (or vs Budget), Trend",
+      "Verify the Trend column shows a directional indicator (up arrow, down arrow, or color)",
+      "Verify at least 3 rows of KPI data are present"
+    ],
+    "passes": false
+  },
+  {
+    "id": "extraction-006",
+    "category": "extraction",
+    "description": "Hard Questions card renders with 5 numbered questions, each with question text and rationale",
+    "steps": [
+      "Wait for extraction to complete",
+      "Locate the Hard Questions card",
+      "Verify exactly 5 questions are listed",
+      "Verify each question has a main question string (complete sentence ending in '?')",
+      "Verify each question has a rationale explaining why Claude flagged it"
+    ],
+    "passes": false
+  },
+  {
+    "id": "extraction-007",
+    "category": "extraction",
+    "description": "All 4 extraction cards are visible on the board pack view without error",
+    "steps": [
+      "Wait for extraction to complete",
+      "Scroll through the left panel",
+      "Verify all 4 cards are present: Executive Summary, Red Flag Radar, KPI Snapshot, Hard Questions",
+      "Verify none of the cards show an error state or empty content"
+    ],
+    "passes": false
+  },
+  {
+    "id": "extraction-008",
+    "category": "extraction",
+    "description": "Extraction error state shows a friendly error message with a retry option",
+    "steps": [
+      "Simulate an extraction failure (e.g. temporarily use an invalid API key or disconnect network)",
+      "Trigger extraction",
+      "Verify the left panel shows an error message (not a blank screen or raw error)",
+      "Verify a 'Retry' button or similar action is available"
+    ],
+    "passes": false
+  },
+  {
+    "id": "chat-001",
+    "category": "chat",
+    "description": "The right panel of the board pack view contains a chat input field",
+    "steps": [
+      "Navigate to any board pack view",
+      "Verify the right panel is visible",
+      "Verify a text input or textarea is visible at the bottom of the right panel",
+      "Verify the input has a placeholder (e.g. 'Ask a question about this board pack...')"
+    ],
+    "passes": false
+  },
+  {
+    "id": "chat-002",
+    "category": "chat",
+    "description": "Pressing Enter in the chat input submits the message",
+    "steps": [
+      "Navigate to a board pack view",
+      "Click the chat input field",
+      "Type 'What is the ARR growth rate?'",
+      "Press Enter",
+      "Verify the user message appears in the chat panel",
+      "Verify a response from Claude begins to appear"
+    ],
+    "passes": false
+  },
+  {
+    "id": "chat-003",
+    "category": "chat",
+    "description": "Clicking the Send button submits the chat message",
+    "steps": [
+      "Type a message in the chat input",
+      "Click the Send button (or arrow icon)",
+      "Verify the message is submitted and Claude begins responding"
+    ],
+    "passes": false
+  },
+  {
+    "id": "chat-004",
+    "category": "chat",
+    "description": "The user's message appears immediately in the chat panel after submission",
+    "steps": [
+      "Type a question in the chat input",
+      "Submit the message",
+      "Verify the user's message appears in the chat thread before Claude responds",
+      "Verify the user message is visually distinct from Claude's response (e.g. right-aligned or different color)"
+    ],
+    "passes": false
+  },
+  {
+    "id": "chat-005",
+    "category": "chat",
+    "description": "Claude's response streams in real-time, appearing progressively word by word",
+    "steps": [
+      "Submit a chat message",
+      "Observe the Claude response area",
+      "Verify text appears progressively (streaming), not all at once after a delay",
+      "Verify a typing indicator or cursor is visible while streaming"
+    ],
+    "passes": false
+  },
+  {
+    "id": "chat-006",
+    "category": "chat",
+    "description": "After streaming completes, the chat input is cleared and focused for the next question",
+    "steps": [
+      "Submit a chat message and wait for Claude to finish responding",
+      "Verify the chat input field is now empty",
+      "Verify the cursor is back in the input field (ready for next message)"
+    ],
+    "passes": false
+  },
+  {
+    "id": "chat-007",
+    "category": "chat",
+    "description": "Submitting an empty message is a no-op — no API call is made",
+    "steps": [
+      "Navigate to a board pack view",
+      "Click the chat input but do not type anything",
+      "Press Enter or click Send",
+      "Verify no message appears in the chat thread",
+      "Verify no loading indicator appears",
+      "Verify the input remains empty"
+    ],
+    "passes": false
+  },
+  {
+    "id": "chat-008",
+    "category": "chat",
+    "description": "Empty chat state shows a placeholder prompt or example questions",
+    "steps": [
+      "Navigate to a board pack view that has no prior chat history",
+      "Verify the chat panel shows a helpful empty state (e.g. 'Ask me anything about this board pack' or 3 example questions)",
+      "Verify the empty state disappears once the first message is submitted"
+    ],
+    "passes": false
+  },
+  {
+    "id": "chat-009",
+    "category": "chat",
+    "description": "Multiple back-and-forth exchanges work correctly with context maintained",
+    "steps": [
+      "Ask a question about a specific metric (e.g. 'What is the NRR?')",
+      "Wait for Claude to respond",
+      "Ask a follow-up that requires prior context (e.g. 'When did it start declining?')",
+      "Verify Claude's second response references the prior topic correctly",
+      "Verify the chat thread shows all messages in order"
+    ],
+    "passes": false
+  },
+  {
+    "id": "chat-010",
+    "category": "chat",
+    "description": "Very long responses scroll within the chat panel without breaking the layout",
+    "steps": [
+      "Ask a question likely to produce a long response (e.g. 'Summarize all the risks in detail')",
+      "Wait for the full response",
+      "Verify the chat panel scrolls independently",
+      "Verify the left panel (extraction cards) is not affected by the long response",
+      "Verify the input field remains visible and accessible at the bottom"
+    ],
+    "passes": false
+  },
+  {
+    "id": "chat-011",
+    "category": "chat",
+    "description": "Network error during chat shows an error message in the chat panel",
+    "steps": [
+      "Disconnect the network or simulate a server error for the chat endpoint",
+      "Submit a chat message",
+      "Verify an error message appears in the chat thread (e.g. 'Something went wrong. Please try again.')",
+      "Verify the app does not crash or show a blank white screen"
+    ],
+    "passes": false
+  },
+  {
+    "id": "persistence-001",
+    "category": "persistence",
+    "description": "Companies appear in the sidebar after a full page refresh",
+    "steps": [
+      "Verify companies are visible in the sidebar",
+      "Press Cmd+R or F5 to refresh the page",
+      "Verify the same companies still appear in the sidebar after refresh"
+    ],
+    "passes": false
+  },
+  {
+    "id": "persistence-002",
+    "category": "persistence",
+    "description": "Board packs for a company are still accessible after page refresh",
+    "steps": [
+      "Navigate to a company with board packs",
+      "Note the board pack cards visible",
+      "Refresh the page",
+      "Verify the same board pack cards are still visible"
+    ],
+    "passes": false
+  },
+  {
+    "id": "persistence-003",
+    "category": "persistence",
+    "description": "Extraction data (summary, risks, KPIs, questions) persists between page loads",
+    "steps": [
+      "Navigate to a board pack view and let extraction complete",
+      "Note the content of the Executive Summary and Hard Questions cards",
+      "Refresh the page",
+      "Verify the same extraction content appears without re-running extraction"
+    ],
+    "passes": false
+  },
+  {
+    "id": "persistence-004",
+    "category": "persistence",
+    "description": "Chat history persists between page loads",
+    "steps": [
+      "Ask at least 2 questions in the chat panel of a board pack",
+      "Refresh the page",
+      "Navigate back to the same board pack",
+      "Verify the prior chat messages are visible in the chat panel"
+    ],
+    "passes": false
+  },
+  {
+    "id": "persistence-005",
+    "category": "persistence",
+    "description": "A company with multiple board packs shows all of them after refresh",
+    "steps": [
+      "Upload 2 board packs to a single company",
+      "Refresh the page",
+      "Navigate to that company",
+      "Verify both board pack cards are visible"
+    ],
+    "passes": false
+  },
+  {
+    "id": "persistence-006",
+    "category": "persistence",
+    "description": "Data persists after restarting the Express server (SQLite file is durable)",
+    "steps": [
+      "Create a company, upload a board pack, run extraction, send a chat message",
+      "Stop the Express server (Ctrl+C in terminal)",
+      "Restart the server",
+      "Navigate to http://localhost:5173",
+      "Verify the company, board pack, extraction, and chat message are all still present"
+    ],
+    "passes": false
+  },
+  {
+    "id": "error-001",
+    "category": "error_handling",
+    "description": "Navigating to a non-existent company ID shows a 404 state or redirect",
+    "steps": [
+      "Manually navigate to /companies/99999 or an invalid ID in the URL bar",
+      "Verify the app shows a 'Not found' message or redirects to the dashboard",
+      "Verify no unhandled JavaScript error appears in the console"
+    ],
+    "passes": false
+  },
+  {
+    "id": "error-002",
+    "category": "error_handling",
+    "description": "Navigating to a non-existent board pack ID shows a 404 state or redirect",
+    "steps": [
+      "Manually navigate to /packs/99999 in the URL bar",
+      "Verify the app shows a 'Not found' message or redirects",
+      "Verify no crash"
+    ],
+    "passes": false
+  },
+  {
+    "id": "error-003",
+    "category": "error_handling",
+    "description": "Uploading a zero-byte or corrupted PDF shows an error message",
+    "steps": [
+      "Create an empty file with a .pdf extension",
+      "Attempt to upload it",
+      "Verify an error message is displayed (e.g. 'Invalid or empty PDF')",
+      "Verify no board pack is created"
+    ],
+    "passes": false
+  },
+  {
+    "id": "error-004",
+    "category": "error_handling",
+    "description": "Extraction failure from Claude API shows an actionable error in the left panel",
+    "steps": [
+      "Temporarily modify the API key to be invalid in server config",
+      "Upload a PDF and attempt extraction",
+      "Verify the left panel shows an error message rather than crashing",
+      "Verify a retry option is available",
+      "Restore the correct API key"
+    ],
+    "passes": false
+  },
+  {
+    "id": "error-005",
+    "category": "error_handling",
+    "description": "If the backend server is unreachable, the frontend shows a connection error state",
+    "steps": [
+      "Stop the Express server",
+      "Navigate to http://localhost:5173",
+      "Verify the frontend displays a connection error or 'Unable to connect to server' message",
+      "Verify it does not show a blank white screen"
+    ],
+    "passes": false
+  },
+  {
+    "id": "error-006",
+    "category": "error_handling",
+    "description": "Board pack with no extraction data shows an Analyze button, not broken cards",
+    "steps": [
+      "Upload a PDF but do not trigger extraction (if extraction is manual) or simulate extraction failure",
+      "Navigate to that board pack's view",
+      "Verify the left panel shows an 'Analyze' button or equivalent — not empty broken card shells",
+      "Verify no JavaScript errors in browser console"
+    ],
+    "passes": false
+  },
+  {
+    "id": "error-007",
+    "category": "error_handling",
+    "description": "Uploading a duplicate filename to the same company handles gracefully",
+    "steps": [
+      "Upload a PDF named 'board-pack.pdf' to a company",
+      "Upload another PDF with the same filename 'board-pack.pdf' to the same company",
+      "Verify the app either: (a) creates a second board pack with the same name, or (b) shows a warning",
+      "Verify no crash or data corruption occurs"
+    ],
+    "passes": false
+  },
+  {
+    "id": "demo-001",
+    "category": "demo_data",
+    "description": "App launches with 3 pre-seeded portfolio companies: Meridian Analytics, Latitude Brands, and Cascade Commerce",
+    "steps": [
+      "Navigate to http://localhost:5173 on a fresh install (or after running the seed script)",
+      "Verify 'Meridian Analytics' appears in the sidebar",
+      "Verify 'Latitude Brands' appears in the sidebar",
+      "Verify 'Cascade Commerce' appears in the sidebar"
+    ],
+    "passes": false
+  },
+  {
+    "id": "demo-002",
+    "category": "demo_data",
+    "description": "Meridian Analytics has 2 pre-seeded board packs: Q2 2024 and Q3 2024",
+    "steps": [
+      "Click 'Meridian Analytics' in the sidebar",
+      "Verify 2 board pack cards are visible",
+      "Verify one card is labeled 'Q2 2024' or equivalent",
+      "Verify one card is labeled 'Q3 2024' or equivalent"
+    ],
+    "passes": false
+  },
+  {
+    "id": "demo-003",
+    "category": "demo_data",
+    "description": "Latitude Brands has 2 pre-seeded board packs: H1 2024 and Q3 2024",
+    "steps": [
+      "Click 'Latitude Brands' in the sidebar",
+      "Verify 2 board pack cards are visible",
+      "Verify one card is labeled 'H1 2024' or equivalent",
+      "Verify one card is labeled 'Q3 2024' or equivalent"
+    ],
+    "passes": false
+  },
+  {
+    "id": "demo-004",
+    "category": "demo_data",
+    "description": "Cascade Commerce has at least 1 pre-seeded board pack",
+    "steps": [
+      "Click 'Cascade Commerce' in the sidebar",
+      "Verify at least 1 board pack card is visible"
+    ],
+    "passes": false
+  },
+  {
+    "id": "demo-005",
+    "category": "demo_data",
+    "description": "All pre-seeded board packs have extraction data pre-populated (no extraction needed)",
+    "steps": [
+      "Click into 'Meridian Analytics' Q3 2024 board pack",
+      "Verify the Executive Summary, Red Flag Radar, KPI Snapshot, and Hard Questions cards are all populated without clicking Analyze",
+      "Repeat for Latitude Brands Q3 2024",
+      "Repeat for Cascade Commerce's board pack"
+    ],
+    "passes": false
+  },
+  {
+    "id": "demo-006",
+    "category": "demo_data",
+    "description": "Meridian Analytics Q3 2024 Hard Questions include an NRR-focused adversarial question",
+    "steps": [
+      "Navigate to Meridian Analytics Q3 2024 board pack",
+      "Open the Hard Questions card",
+      "Verify at least one question references NRR, net revenue retention, or churn in an adversarial framing",
+      "Verify the question includes specific data points (e.g. a percentage or timeline)"
+    ],
+    "passes": false
+  },
+  {
+    "id": "demo-007",
+    "category": "demo_data",
+    "description": "Latitude Brands Q3 2024 Hard Questions include an inventory/cash-focused adversarial question",
+    "steps": [
+      "Navigate to Latitude Brands Q3 2024 board pack",
+      "Open the Hard Questions card",
+      "Verify at least one question references inventory days, cash, revolving credit, or working capital",
+      "Verify the question is framed adversarially (challenging management's narrative)"
+    ],
+    "passes": false
+  },
+  {
+    "id": "demo-008",
+    "category": "demo_data",
+    "description": "Pre-seeded demo data survives a server restart",
+    "steps": [
+      "Verify the 3 companies and their board packs are visible",
+      "Stop and restart the Express server",
+      "Navigate to http://localhost:5173",
+      "Verify the 3 companies are still present with their board packs and extraction data"
+    ],
+    "passes": false
+  },
+  {
+    "id": "core_ui-001",
+    "category": "core_ui",
+    "description": "The board pack view has two distinct panels: left (analysis) and right (chat)",
+    "steps": [
+      "Navigate to any board pack with extraction data",
+      "Verify the layout has a visible left panel containing extraction cards",
+      "Verify the layout has a visible right panel containing the chat interface",
+      "Verify the panels are displayed side by side (not stacked vertically)"
+    ],
+    "passes": false
+  },
+  {
+    "id": "core_ui-002",
+    "category": "core_ui",
+    "description": "The left panel scrolls independently of the right panel",
+    "steps": [
+      "Navigate to a board pack view with all 4 extraction cards loaded",
+      "Scroll down within the left panel",
+      "Verify the right (chat) panel does not scroll",
+      "Scroll within the right panel",
+      "Verify the left panel does not scroll"
+    ],
+    "passes": false
+  },
+  {
+    "id": "core_ui-003",
+    "category": "core_ui",
+    "description": "Board pack cards on the company view show a risk count badge",
+    "steps": [
+      "Navigate to a company view with at least one analyzed board pack",
+      "Inspect the board pack cards",
+      "Verify each card shows a risk count (e.g. '3 risks' or a red badge with the number)",
+      "Verify the count matches the number of risks in the extraction"
+    ],
+    "passes": false
+  },
+  {
+    "id": "core_ui-004",
+    "category": "core_ui",
+    "description": "The app renders correctly at 1280x800 viewport (typical laptop screen)",
+    "steps": [
+      "Set browser viewport to 1280x800",
+      "Navigate through: dashboard, company view, board pack view",
+      "Verify no horizontal scroll bar appears",
+      "Verify sidebar, panels, and cards all fit without overlapping"
+    ],
+    "passes": false
+  },
+  {
+    "id": "core_ui-005",
+    "category": "core_ui",
+    "description": "Risk severity badges use distinct colors (high = red, medium = yellow, low = green or gray)",
+    "steps": [
+      "Navigate to a board pack with extraction data",
+      "Open the Red Flag Radar card",
+      "Verify risk items have colored badges or labels reflecting severity",
+      "Verify 'High' severity items are visually distinct from 'Medium' or 'Low'"
+    ],
+    "passes": false
+  },
+  {
+    "id": "core_ui-006",
+    "category": "core_ui",
+    "description": "KPI trend column shows a visual up or down indicator based on trend direction",
+    "steps": [
+      "Navigate to a board pack with extraction data",
+      "Open the KPI Snapshot card",
+      "Verify the Trend column contains directional arrows or colored indicators",
+      "Verify a declining metric shows a downward or red indicator",
+      "Verify a positive metric shows an upward or green indicator"
+    ],
+    "passes": false
+  },
+  {
+    "id": "core_ui-007",
+    "category": "core_ui",
+    "description": "The sidebar remains visible and functional on all main views",
+    "steps": [
+      "Navigate to the dashboard — verify sidebar visible",
+      "Navigate to a company view — verify sidebar visible",
+      "Navigate to a board pack view — verify sidebar visible",
+      "Click a company in the sidebar from the board pack view — verify navigation works"
+    ],
+    "passes": false
+  }
+]
